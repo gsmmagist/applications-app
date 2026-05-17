@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Заявки</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app">
+    <header class="header">
+      <div>
+        <h1>Заявки</h1>
+        <p>Работа онлайн и офлайн с последующей синхронизацией</p>
+      </div>
+
+      <div id="connectionStatus" class="connection-status">
+        Проверка соединения
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel">
+        <h2>Новая заявка</h2>
+
+        <form id="requestForm" class="form">
+          <label>
+            Название заявки
+            <input
+              type="text"
+              id="title"
+              placeholder="Например: Проверить оборудование"
+              required
+            >
+          </label>
+
+          <label>
+            Адрес
+            <input
+              type="text"
+              id="address"
+              placeholder="Город, улица, дом"
+              required
+            >
+          </label>
+
+          <label>
+            Описание
+            <textarea
+              id="description"
+              placeholder="Опишите проблему или задачу"
+            ></textarea>
+          </label>
+
+          <label>
+            Приоритет
+            <select id="priority">
+              <option value="low">Низкий</option>
+              <option value="medium" selected>Средний</option>
+              <option value="high">Высокий</option>
+            </select>
+          </label>
+
+          <button type="submit">Создать заявку</button>
+          <button type="button" id="clearDraftBtn" class="secondary-button">
+            Очистить черновик
+          </button>
+        </form>
+
+        <div id="syncInfo" class="sync-info"></div>
+      </section>
+
+      <section class="panel">
+        <div class="list-header">
+          <div>
+            <h2>Список заявок</h2>
+            <p id="counter">Заявок: 0</p>
+          </div>
+        </div>
+
+        <div class="filters">
+          <label>
+            Статус
+            <select id="statusFilter">
+              <option value="all">Все</option>
+              <option value="new">Новая</option>
+              <option value="in_progress">В работе</option>
+              <option value="done">Выполнена</option>
+            </select>
+          </label>
+
+          <label>
+            Приоритет
+            <select id="priorityFilter">
+              <option value="all">Все</option>
+              <option value="low">Низкий</option>
+              <option value="medium">Средний</option>
+              <option value="high">Высокий</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="requestsList" class="requests-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
